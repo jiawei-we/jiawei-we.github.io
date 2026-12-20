@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>钢琴考级曲目和要求</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1ea; --panel:#fffdf8; --ink:#1b1814; --muted:#6f675c; --line:#ddd3c2;
+  --gold:#b8862b; --gold2:#8a6414; --key:#fffdf6; --black:#171410; --accent:#7a1f1f;
+  --chip:#efe7d6; --ok:#2e6b3e;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#14110d;--panel:#1e1a15;--ink:#f0e9dc;--muted:#a99e8c;--line:#3a332a;--gold:#d9a84a;--gold2:#e8c078;--key:#efe8d8;--black:#0c0a08;--accent:#e08a7a;--chip:#2b251d;--ok:#8fd0a2}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,sans-serif;line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3,.serif{font-family:"Noto Serif SC",serif}
+button,input,select{min-height:40px;font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 64px}
+/* hero */
+.hero{background:var(--black);color:#f3ecdd;margin:0 -18px;padding:34px 22px 0;overflow:hidden}
+.hero .kicker{letter-spacing:.35em;font-size:12px;color:#d9a84a;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:10px 0 8px;line-height:1.2;font-weight:900}
+.hero p{max-width:640px;color:#cfc4ae;margin:0 0 20px}
+.hero .stats{display:flex;gap:26px;flex-wrap:wrap;margin-bottom:22px}
+.hero .stats b{font-family:"Noto Serif SC",serif;font-size:26px;color:#fff;display:block}
+.hero .stats span{font-size:13px;color:#b7ab92}
+.keys{display:flex;height:96px;user-select:none}
+.key{flex:1;background:linear-gradient(#fffdf6,#e9e1cf);border-right:1px solid #c9bda2;border-radius:0 0 5px 5px;position:relative;cursor:pointer;padding:0;min-height:96px}
+.key:last-child{border-right:0}
+.key:active,.key.hit{background:linear-gradient(#f3dfae,#e6c87e)}
+.key i{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-style:normal;font-size:11px;color:#8a7d63}
+.bkey{position:absolute;top:0;width:58%;height:58%;background:linear-gradient(#3a352c,#0d0b09);left:71%;z-index:2;border-radius:0 0 4px 4px;cursor:pointer}
+.bkey:active,.bkey.hit{background:#6b5320}
+/* search + tabs */
+.searchbar{display:flex;gap:10px;margin:22px 0 6px;flex-wrap:wrap}
+.searchbar input{flex:1;min-width:220px;padding:10px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--panel);font-size:16px}
+.searchbar input:focus{outline:2px solid var(--gold);outline-offset:1px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.tab{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:700}
+.tab[aria-selected="true"]{background:var(--black);color:#f3ecdd;border-color:var(--black)}
+@media (prefers-color-scheme:dark){.tab[aria-selected="true"]{background:#f3ecdd;color:#171410}}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px}
+.lv{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;font-family:"Noto Serif SC",serif;font-weight:700;font-size:17px}
+.lv[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#fff}
+.sysinfo{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.sysinfo h2{margin:0 0 6px;font-size:22px}
+.sysinfo p{margin:4px 0;color:var(--muted)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{background:var(--chip);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card h3 .no{color:var(--gold);margin-right:8px}
+.card .hint{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.card ol{margin:0;padding-left:22px}
+.card li{margin:7px 0}
+.card li b{font-weight:700}
+.card li span{color:var(--muted);font-size:14px}
+.req{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.req h3{margin-top:0}
+.req ul{margin:0;padding-left:20px}
+.req li{margin:6px 0}
+.note{border-left:3px solid var(--gold);padding:2px 0 2px 14px;color:var(--muted);margin:16px 0;font-size:14.5px}
+section.block{margin-top:44px}
+section.block>h2{font-size:26px;margin:0 0 6px}
+section.block>p.sub{color:var(--muted);margin:0 0 18px}
+table{width:100%;border-collapse:collapse;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:14.5px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--chip);font-family:"Noto Serif SC",serif}
+tr:last-child td{border-bottom:0}
+@media(max-width:720px){
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  tr{border-bottom:2px solid var(--line);padding:8px 0}
+  td{border-bottom:0;padding:5px 14px}
+  td::before{content:attr(data-l) "：";font-weight:700;color:var(--gold2)}
+  td:first-child{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700}
+  td:first-child::before{content:""}
+}
+.result{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0;cursor:pointer;text-align:left;width:100%}
+.result b{font-size:16px}
+.result span{color:var(--muted);font-size:14px;display:block}
+.quiz{background:var(--black);color:#f3ecdd;border-radius:20px;padding:26px 24px}
+.quiz h2{color:#fff;margin-top:0}
+.quiz p{color:#cfc4ae}
+.qopt{display:block;width:100%;text-align:left;background:#26211a;color:#f3ecdd;border:1px solid #453b2c;border-radius:12px;padding:13px 16px;margin:9px 0;cursor:pointer}
+.qopt:hover{border-color:var(--gold)}
+.quiz .prog{font-size:13px;color:#d9a84a;letter-spacing:.15em}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:700;padding:12px 0;font-family:"Noto Serif SC",serif;font-size:16.5px}
+details p{color:var(--muted);margin:0 0 14px}
+.src{font-size:13.5px;color:var(--muted)}
+.src a{color:var(--gold2);word-break:break-all}
+footer{margin-top:48px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px}
+.hidden{display:none}
+mark{background:#f3dfae;color:#171410;border-radius:3px;padding:0 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="kicker">Piano Grading · 钢琴</div>
+  <h1>钢琴考级<br>曲目与要求</h1>
+  <p>央院、国院、音协、上音、英皇五套主流体系放在一处查：选体系、点级别，看这一级要弹什么、怎么考、有什么门槛。下面的琴键可以点着弹。</p>
+  <div class="stats">
+    <div><b>5</b><span>套考级体系</span></div>
+    <div><b>200+</b><span>首收录曲目</span></div>
+    <div><b>1–10 级</b><span>完整级别覆盖</span></div>
+  </div>
+  <div class="keys" id="keys" aria-label="可弹奏的琴键"></div>
+</header>
+
+<div class="searchbar">
+  <input id="q" type="search" placeholder="搜曲目或作曲家，如：牧童短笛 / 巴赫 / 肖邦 / 茉莉花" aria-label="搜索曲目">
+</div>
+<div id="results"></div>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="考级体系"></nav>
+<div id="sysinfo"></div>
+<div class="levels" id="levels" aria-label="选择级别"></div>
+<div id="detail"></div>
+
+<section class="block" id="compare">
+  <h2>五套体系怎么选</h2>
+  <p class="sub">没有绝对的好坏，看目标：国内阶段性检验、挑战难度，还是走国际路线。</p>
+  <table>
+    <thead><tr><th>体系</th><th>级别</th><th>考什么</th><th>乐理门槛</th><th>特点</th></tr></thead>
+    <tbody>
+      <tr><td>中央音乐学院（央院）</td><td data-l="级别">1–9 级（无十级）</td><td data-l="考什么">基本练习＋练习曲＋复调＋大型乐曲＋中小型乐曲，全部背谱</td><td data-l="乐理">3 级起须出示音基证书（7 岁以下、40 岁以上可免）</td><td data-l="特点">国内难度与认可度最高一档，9 级难于多数体系的 10 级；原则上不跳级；寒暑假各考一次</td></tr>
+      <tr><td>中国音乐学院（国院）</td><td data-l="级别">1–10 级＋表演文凭级</td><td data-l="考什么">基本练习抽查＋A／B 组任选一组 4 首（第 4 首可自选替换）</td><td data-l="乐理">3 级起须音基证书</td><td data-l="特点">考点多、报考基数大；首次报考不超 3 级，3–7 级可越 1 级，8–10 级逐级</td></tr>
+      <tr><td>中国音乐家协会（音协）</td><td data-l="级别">1–10 级</td><td data-l="考什么">基本练习抽查＋A 技巧／B 复调古典／C 中外乐曲各选 1 首，背谱</td><td data-l="乐理">只考演奏，不考音基</td><td data-l="特点">报考人数最多、考点最广、相对宽松，适合阶段性激励</td></tr>
+      <tr><td>上海音乐学院（上音）</td><td data-l="级别">1–10 级</td><td data-l="考什么">基本技术练习＋每级 3 首规定曲目，背谱</td><td data-l="乐理">以当年简章为准</td><td data-l="特点">华东认可度突出，选曲细腻、中国作品占比高（茉莉花、半个月亮爬上来、黑猫警长）</td></tr>
+      <tr><td>英皇 ABRSM</td><td data-l="级别">Initial 预备级＋1–8 级</td><td data-l="考什么">A／B／C 三组各 1 首＋音阶琶音＋视奏＋听力测试</td><td data-l="乐理">考 6–8 级前须先过 5 级乐理（或同等）</td><td data-l="特点">国际通用，6–8 级可换英国大学 UCAS 积分；重音乐性与综合素养，考试用英文</td></tr>
+    </tbody>
+  </table>
+  <p class="note">同一首曲子在不同体系里级别可能差一两级：如巴赫《三部创意曲 No.11》在央院是七级复调，在国院是八级 A 组。换体系报考前，先对照曲目难度，不要只看数字。</p>
+</section>
+
+<section class="block">
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section class="block">
+  <h2>常见问题</h2>
+  <p class="sub">报考前最容易踩的几个坑。</p>
+  <details><summary>可以跳级考吗？</summary><p>看体系。央院原则上不跳级；国院首次报考不超过 3 级，3–7 级可越 1 级，8–10 级逐级报考，报 10 级须出示本机构 9 级证书；音协一般可跳级。英皇不要求逐级，但 6 级起有 5 级乐理门槛。跳级省时间，但基本练习是抽查的，跳过的级别音阶琶音照样可能被问到——基础不牢很容易翻车。</p></details>
+  <details><summary>必须背谱吗？</summary><p>国内体系一律背谱（个别体系 25 岁或 40 岁以上可看谱，以当年简章为准），评委可以要求从任意段落开始或停下，所以要练「断点续弹」。英皇不要求背谱，背谱也不加分，看谱演奏完全正常。</p></details>
+  <details><summary>音基（音乐基础知识）是什么？</summary><p>国内的乐理＋视唱练耳考试。央院、国院 3 级以上报考须出示音基证书（7 周岁以下、40 周岁以上可免）。建议提前一年把音基考掉，别等演奏准备好了才发现证书没到手。</p></details>
+  <details><summary>十级等于专业水平吗？</summary><p>不等于。业余十级是业余阶段的高水平，和音乐学院钢琴专业的入学、演奏标准仍有明显差距。英皇 8 级之后还有 ARSM、DipABRSM 等文凭级，那才是专业范畴。考级证书是社会艺术水平测评，不是学历证书，升学特长政策每年变动，以招生单位当年文件为准。</p></details>
+  <details><summary>曲目可以自己换吗？</summary><p>国内体系必须用指定教材的规定曲目，只能在给定范围内选，不能拿别的教材的曲子代替（国院每组第 4 首可用自选曲目替换）。英皇每级 A／B／C 三组各约 16 首可选，范围大得多，但也必须在考纲名单内。</p></details>
+  <details><summary>多久能考一级？</summary><p>没有统一答案。低级别（1–3 级）练得勤的孩子半年到一年一级很常见；中高级别曲目篇幅和技术要求陡增，一级准备一年以上也正常。宁可慢一点把音阶、复调、视奏的基本功打牢，也别只磨三首考级曲——那是考完就忘的「考级式学琴」。</p></details>
+</section>
+
+<section class="block">
+  <h2>资料来源</h2>
+  <p class="sub">曲目与要求整理自下列公开资料，报考请以各考级机构当年简章与指定教材为准。</p>
+  <div class="src" id="srcs"></div>
+</section>
+
+<footer>钢琴考级曲目与要求 · 整理于 2026 年 12 月。教材版本会更新（如上音 2022 版、国院第二套、英皇 2025–2026 考纲），本站标注了所依据的版本；报名前请核对当年最新简章。</footer>
+</div>
+<script>
+var SYSTEMS=[
+{id:"yangyuan",name:"中央音乐学院",short:"央院",levels:"1–9 级",
+ intro:"国内难度与认可度最高一档。最高九级、没有十级，九级难度高于多数体系的十级。一年考两次（寒、暑假），原则上不跳级。",
+ tags:["最高 9 级","3 级起须音基证书","全部背谱","寒暑假各一次"],
+ how:["1–3 级：基本练习＋练习曲、复调乐曲、乐曲各选 1 首","4–9 级：基本练习＋练习曲、复调乐曲、大型乐曲、中小型乐曲各选 1 首","基本练习由评委在该级所列调中抽考；按教材标明的指法、速度、力度、踏板与表情记号准备","一律背谱；评委可要求演奏全部或部分曲目，也可要求从任意段落开始或终止，不影响成绩"],
+ basic:{1:"C、G 大调及关系和声小调：同向音阶、分解和弦琶音（分手）",2:"C、G 大调及关系和声小调：同向音阶、分解和弦琶音（分手）",3:"D、F、降B 大调及关系和声小调：同向音阶、琶音、半音阶",4:"D、F、降B 大调及关系和声小调：同向音阶、琶音、半音阶",5:"A、E、降E 大调及关系和声小调：同向音阶、主三和弦琶音、属七和弦琶音",6:"A、E、降E 大调及关系和声小调：同向音阶、主三和弦琶音、属七与减七和弦琶音",7:"降A、E、B 大调及关系和声小调：同向音阶、琶音、属七与减七和弦琶音",8:"降A、E、B 大调及关系和声小调：同向音阶、琶音、属七与减七和弦琶音",9:"A、E、B、降A、降D、降G 大小调：音阶正反向、琶音、属七与减七和弦琶音"},
+ data:{
+ 1:[["练习曲","考手指基本功，每类选 1 首",[["G大调练习曲","格涅辛娜"],["鸡妈妈和它的孩子们","李重光"]]],["复调乐曲","两声部听辨与独立",[["咏叹调","珀塞尔"],["萨拉班德舞曲","科雷利"]]],["乐曲","音乐表现与完整性",[["F大调小奏鸣曲第一乐章 Op.41 No.2","万哈尔"],["猫主题（选自《彼得与狼》）","普罗科菲耶夫"],["快乐的女战士（选自《红色娘子军》）","吴祖强等，周广仁编"]]]],
+ 2:[["练习曲","",[["练习曲","盖季克"],["快乐的小天使","李重光"]]],["复调乐曲","",[["对话","杰布里亚克"],["映山红","傅庚辰，杜鸣心改编"]]],["乐曲","",[["军队进行曲 Op.68 No.2","舒曼"],["戈帕克舞曲（选自《索罗钦斯克集市》）","穆索尔斯基"],["夏日里最后的玫瑰","弗洛托"]]]],
+ 3:[["练习曲","",[["愉快的旅行 Op.823 No.54","车尔尼"],["练习曲","古利特"]]],["复调乐曲","",[["帕都亚那舞曲","奈兹德烈尔"],["咏叹调","亨德尔"]]],["乐曲","",[["小步舞曲（选自弦乐四重奏）","博凯里尼"],["C大调小奏鸣曲","哈斯林格"],["多情圆舞曲","肖斯塔科维奇"]]]],
+ 4:[["练习曲","车尔尼 849 程度起步",[["练习曲 Op.849 No.24","车尔尼"],["陀螺","格涅辛娜"],["练习曲 Op.636 No.6","车尔尼"]]],["复调乐曲","",[["小步舞曲（选自《英国组曲》第四套）","巴赫"],["卡农（《献给孩子们》第二集 No.31）","巴托克"]]],["大型乐曲","结构把握",[["回旋曲","普莱耶尔"],["回旋曲（选自G大调小奏鸣曲第二乐章 Op.20 No.1）","杜塞克"]]],["中小型乐曲","风格与色彩",[["西西里舞曲 Op.68 No.11","舒曼"],["圆舞曲 Op.12 No.2","格里格"],["听妈妈讲故事（选自《忆》）","中国作品"]]]],
+ 5:[["练习曲","",[["练习曲 Op.849 No.20","车尔尼"],["海湾帆船 Op.276 No.14","杜维诺伊"],["练习曲 Op.61 No.21","贝伦斯"]]],["复调乐曲","进入巴赫二部创意曲",[["二部创意曲 No.13","巴赫"],["A大调奏鸣曲","亨德尔"]]],["大型乐曲","",[["G大调奏鸣曲第一乐章","海顿"],["回旋曲","贝多芬"]]],["中小型乐曲","",[["瞬息的幻想 Op.22 No.10","普罗科菲耶夫"],["西班牙小夜曲","瓦克斯"],["阿坝夜会（选自《巴蜀之画》）","黄虎威"]]]],
+ 6:[["练习曲","车尔尼 299 程度",[["练习曲 Op.299 No.15","车尔尼"],["练习曲 No.17","克拉莫"],["练习曲 Op.75 No.10","拉克"]]],["复调乐曲","",[["二部创意曲 No.15","巴赫"],["唱灯（山东民歌）","张旭东"]]],["大型乐曲","古典奏鸣曲快板乐章",[["G大调奏鸣曲第三乐章 Hob.XVI:27","海顿"],["G大调奏鸣曲第一乐章 K.283","莫扎特"]]],["中小型乐曲","",[["小精灵舞曲 Op.33","詹森"],["蝴蝶 Op.43 No.1","格里格"],["牧童短笛","贺绿汀"]]]],
+ 7:[["练习曲","车尔尼 740 入门",[["练习曲 No.24","克拉莫"],["练习曲 Op.740 No.11","车尔尼"],["练习曲 Op.299 No.33","车尔尼"]]],["复调乐曲","三部创意曲",[["三部创意曲 No.11","巴赫"],["宫调式——小喇叭（《五声音阶前奏曲与赋格》No.1）","罗忠镕"]]],["大型乐曲","",[["降B大调奏鸣曲第一乐章 K.570","莫扎特"],["G大调变奏曲","贝多芬"]]],["中小型乐曲","",[["回旋曲（选自C大调小奏鸣曲第三乐章）","卡巴列夫斯基"],["圆舞曲 Op. posth.70 No.2","肖邦"],["卖杂货（广东小调）","陈培勋"]]]],
+ 8:[["练习曲","",[["练习曲 Op.740 No.16","车尔尼"],["练习曲 No.6","克列门蒂"],["练习曲 No.6","莫什科夫斯基"]]],["复调乐曲","平均律赋格",[["d小调赋格曲（选自《平均律钢琴曲集》No.6）","巴赫"],["阿勒曼德舞曲（选自《法国组曲》第五套）","巴赫"]]],["大型乐曲","",[["C大调奏鸣曲第一乐章 K.330","莫扎特"],["降E大调奏鸣曲第一乐章 Hob.XVI:49","海顿"]]],["中小型乐曲","",[["夫妻识字","马克，崔世光编"],["春天 Op.43 No.6","格里格"],["降A大调波兰舞曲（遗作）","肖邦"]]]],
+ 9:[["练习曲","肖邦练习曲程度",[["练习曲 Op.25 No.2","肖邦"],["练习曲 No.7","克列门蒂"],["练习曲 No.2","莫什科夫斯基"]]],["复调乐曲","",[["吉格舞曲（选自《英国组曲》第三套）","巴赫"],["赋格曲（选自《24首前奏曲与赋格》Op.87 No.2）","肖斯塔科维奇"]]],["大型乐曲","",[["C大调奏鸣曲第一乐章 Hob.XVI:50","海顿"],["G大调奏鸣曲第一乐章 Op.31 No.1","贝多芬"]]],["中小型乐曲","",[["前奏曲 Op.12 No.7","普罗科菲耶夫"],["云雀","格林卡—巴拉基列夫"],["旱天雷","陈培勋"]]]]
+ }},
+{id:"guoyuan",name:"中国音乐学院",short:"国院",levels:"1–10 级",
+ intro:"考点多、报考基数大的国内体系：基本练习抽查＋A／B 组规定曲目。注意与音协是两套独立体系，教材不通用；国院 3 级起须音基证书。",
+ tags:["最高 10 级","A／B 组任选一组","基本练习抽查","可越级（有限制）"],
+ how:["国院：基本练习由考官现场抽查；曲目从 A、B 两组任选一组演奏 4 首，每组第 4 首可用自选曲目替换","国院级别结构：1–2 级为技巧练习曲＋中国乐曲＋外国乐曲；3–7 级加复调性乐曲；8–10 级为巴洛克—古典与浪漫—近现代两类风格乐曲","国院报考：首次不超 3 级，3–7 级可越 1 级，8–10 级逐级；报 10 级须出示 9 级证书","下方曲目为国院第二套教材 1–4 级及 6 级示例，完整名单以指定教材为准"],
+ basic:{1:"音阶（分手、两个八度）＋分解和弦",2:"音阶（分手、两个八度）＋分解和弦：C、G、D、A、F 大调，a、e、d 和声小调",3:"音阶（分手、三个八度）＋琶音（分手、两个八度）＋半音阶",4:"音阶、琶音、半音阶，调号继续增加",5:"音阶与琶音合手，加入属七琶音",6:"音阶（合手、四个八度）＋琶音（合手、四个八度）＋减七琶音，覆盖全部大调及关系和声小调",7:"四个八度合手，正反向与速度要求提高",8:"24 个大小调全面覆盖，属七、减七琶音",9:"四个八度，速度与均匀度要求高",10:"全调性音阶琶音抽查，接近业余上限"},
+ data:{
+ 1:[["A 组（国院第二套）","任选 A 或 B 组整组演奏",[["练习曲 Op.599 No.20","车尔尼"],["快乐的时刻",""],["匈牙利舞曲",""],["游戏",""]]],["B 组（国院第二套）","",[["练习曲 Op.599 No.36","车尔尼"],["小猴走钢丝",""],["小步舞曲（选自C大调小奏鸣曲）",""],["青蛙大合唱",""]]],["自选曲目（可替换第 4 首）","",[["卖报歌",""],["春天",""],["孔雀",""],["卡农曲",""]]]],
+ 2:[["A 组（国院第二套）","",[["练习曲 Op.599 No.45","车尔尼"],["诙谐小步舞曲",""],["C大调小奏鸣曲第一乐章",""],["采花",""]]],["B 组（国院第二套）","",[["练习曲",""],["威廉皇帝进行曲",""],["拉骆驼",""],["前奏曲",""]]],["自选曲目","",[["阿凡提的小毛驴",""],["牧童的歌",""],["波尔卡舞曲",""]]]],
+ 3:[["A 组（国院第二套）","3 级起含复调性乐曲",[["练习曲 No.27",""],["不倒翁在笑",""],["小奏鸣曲",""],["小指挥员",""]]],["B 组（国院第二套）","",[["练习曲 No.20",""],["进行曲",""],["小奏鸣曲 Op.36 No.2","克列门蒂"],["小草",""]]],["自选曲目","",[["C大调小步舞曲",""],["小风车",""],["小童话",""]]]],
+ 4:[["A 组（国院第二套）","",[["练习曲 Op.636 No.6","车尔尼"],["加伏特",""],["C大调小奏鸣曲",""],["“信天游”主题小变奏曲",""]]],["B 组（国院第二套）","",[["练习曲 Op.849 No.15","车尔尼"],["送大哥",""],["小奏鸣曲",""],["洋娃娃的梦",""]]],["自选曲目","",[["酸枣刺",""],["雪花",""],["欢乐的“锅庄”跳起来",""]]]],
+ 5:[["本级结构","技巧练习曲＋复调＋乐曲（A／B 组）",[["练习曲（车尔尼 849 后段—299 程度）",""],["复调乐曲（巴赫二部创意曲程度）",""],["乐曲（古典小奏鸣曲／中外乐曲）",""]]]],
+ 6:[["A 组示例","",[["练习曲 Op.299 No.11","车尔尼"],["布列舞曲 Op.14","泰勒曼"],["G大调奏鸣曲第一乐章","海顿"],["蝴蝶 Op.43 No.1","格里格"]]],["B 组示例","",[["练习曲 Op.636 No.10","车尔尼"],["二部创意曲 No.10","巴赫"],["奏鸣曲 K.283","莫扎特"],["牧童短笛","贺绿汀"]]]],
+ 7:[["本级结构","技巧练习曲＋复调＋乐曲（A／B 组）",[["练习曲（车尔尼 299 后段—740 程度）",""],["复调乐曲（三部创意曲程度）",""],["乐曲（古典奏鸣曲乐章／浪漫派小品）",""]]]],
+ 8:[["本级结构","8 级起按风格分：巴洛克—古典＋浪漫—近现代",[["技巧性练习曲",""],["巴洛克—古典风格乐曲（平均律／奏鸣曲）",""],["浪漫—近现代风格乐曲",""]]]],
+ 9:[["本级结构","逐级报考，不可跳级",[["技巧性练习曲（莫什科夫斯基程度）",""],["巴洛克—古典风格乐曲",""],["浪漫—近现代风格乐曲",""]]]],
+ 10:[["本级结构","须先取得本机构 9 级证书；另设表演文凭级",[["练习曲（肖邦练习曲程度）",""],["前奏曲与赋格",""],["奏鸣曲乐章",""],["中外乐曲",""]]]]
+ }},
+{id:"yinxie",name:"中国音乐家协会",short:"音协",levels:"1–10 级",
+ intro:"我国第一家考级机构，报考人数最多、考点覆盖最广。只考演奏、不考音基，相对宽松，适合阶段性激励。与国院教材不通用，报名时认准《全国钢琴演奏考级作品集》。",
+ tags:["最高 10 级","只考演奏","A／B／C 各选 1 首","全部背谱"],
+ how:["基本练习：1–2 级每级 2 组，3–10 级每级 6 组，全部须掌握，考官抽 1 组考核","A 组技巧性练习曲（车尔尼、莱蒙等，级别越高越重音乐性）、B 组复调或古典风格乐曲、C 组中外乐曲，每组自选 1 首","全部背谱演奏；不考音基、视奏与听力","下方按级别给出程度参照，规定曲目名单以《全国钢琴演奏考级作品集（新编第二版）》为准"],
+ basic:{},
+ data:{
+ 1:[["本级程度","拜厄程度",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 2:[["本级程度","钢琴初级练习曲程度，掌握节拍与变化",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 3:[["本级程度","车尔尼流畅练习曲前半程度",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 4:[["本级程度","车尔尼流畅练习曲程度，要求精准流畅",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 5:[["本级程度","车尔尼快速练习曲前半程度",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 6:[["本级程度","车尔尼快速练习曲后半程度",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 7:[["本级程度","克拉莫／车尔尼 740 入门程度",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 8:[["本级程度","手指灵巧练习曲程度",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 9:[["本级程度","莫什科夫斯基练习曲程度",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]],
+ 10:[["本级程度","肖邦练习曲入门程度，音乐诠释要求高",[["A 技巧性练习曲",""],["B 复调／古典乐曲",""],["C 中外乐曲",""]]]]
+ }},
+{id:"shangyin",name:"上海音乐学院",short:"上音",levels:"1–10 级",
+ intro:"华东地区认可度突出的院校考级。每级 3 首规定曲目＋基本技术练习，选曲细腻、中国作品和孩子熟悉的旋律占比高。下方为 2022 版曲目。",
+ tags:["最高 10 级","每级 3 首","2022 版曲目","中国作品多"],
+ how:["基本技术练习按教材要求准备，考官抽查","每级演奏 3 首规定曲目，全部背谱","教材版本更新较勤（2014／2018／2020／2022 版…），报名时确认当年使用哪一版，不要混用"],
+ basic:{},
+ data:{
+ 1:[["规定曲目（2022 版）","3 首全部演奏",[["小星星（又名《咏叹调》）","克莱门蒂"],["睡觉时间（选自《钢琴第一课》）",""],["优美的小快板（选自《第一课》）",""]]]],
+ 2:[["规定曲目（2022 版）","",[["快速练习曲（选自《快速学校》）",""],["小步舞曲（选自《巴赫初级钢琴曲集》）","巴赫"],["苏格兰舞曲",""]]]],
+ 3:[["规定曲目（2022 版）","",[["清澈的溪水（布格缪勒 Op.100）","布格缪勒"],["茉莉花","江晨改编"],["妖怪的嬉戏（海勒练习曲）","海勒"]]]],
+ 4:[["规定曲目（2022 版）","",[["练习曲（选自《车尔尼钢琴流畅练习曲》）","车尔尼"],["咏叹调",""],["爱的礼赞","埃尔加"]]]],
+ 5:[["规定曲目（2022 版）","",[["练习曲（选自《莱蒙钢琴练习曲》）","莱蒙"],["半个月亮爬上来","中国作品"],["四月——松雪草（选自《四季》）","柴可夫斯基"]]]],
+ 6:[["规定曲目（2022 版）","",[["练习曲（选自《车尔尼快速练习曲》）","车尔尼"],["a小调二部创意曲","巴赫"],["C大调小奏鸣曲第一乐章",""]]]],
+ 7:[["规定曲目（2022 版）","",[["练习曲（选自《克拉莫60首钢琴练习曲》）","克拉莫"],["E大调三部创意曲","巴赫"],["D大调奏鸣曲第一乐章 K.311","莫扎特"]]]],
+ 8:[["规定曲目（2022 版）","",[["练习曲（车尔尼程度）","车尔尼"],["E大调前奏曲（选自《平均律钢琴曲集》）","巴赫"],["黑猫警长","中国作品"]]]],
+ 9:[["规定曲目（2022 版）","",[["练习曲（选自《莫什科夫斯基钢琴技巧练习曲15首》）","莫什科夫斯基"],["阿勒曼德（选自组曲）",""],["阿拉伯风第一首","德彪西"]]]],
+ 10:[["规定曲目（2022 版）","",[["练习曲",""],["F大调前奏曲与赋格","巴赫"],["G大调奏鸣曲第一乐章",""]]]]
+ }},
+{id:"abrsm",name:"英皇 ABRSM",short:"英皇",levels:"Initial＋1–8 级",
+ intro:"英国皇家音乐学院联合委员会考级，国际通用。2025–2026 考纲：每级 A／B／C 三组各选 1 首（每组约 16 首可选），外加音阶琶音、视奏和听力测试。不要求背谱。",
+ tags:["最高 8 级＋文凭级","视奏＋听力必考","6 级起须 5 级乐理","不要求背谱"],
+ how:["满分 150：三首乐曲各 30 分，音阶琶音 21 分，视奏 21 分，听力 18 分；100 分及格，120 良好，130 优秀","A 组偏技巧与快速，B 组偏抒情歌唱，C 组偏风格与趣味（含爵士、影视、流行改编）","考 6–8 级前须先通过 5 级乐理（或 Practical Musicianship 等同等资格）","考试时长：Initial–3 级约 12 分钟，4–5 级约 15 分钟，8 级约 30 分钟；全程英文","下方每级列出官方教材《Piano Exam Pieces》收录的代表曲目，完整 48 首名单见考纲"],
+ basic:{0:"5 项：C、G 大调等，单手 1 个八度，音阶速度约 ♩=54",1:"8 项：5 个调，部分合手 2 个八度，约 ♩=60",2:"14 项：9 个调，2 个八度，约 ♩=66",3:"18 项：9 个调，2 个八度，约 ♩=80",4:"21 项：9 个调，2 个八度，约 ♩=100",5:"28 项：12 个调，2 个八度，约 ♩=120",6:"32 项：8 个调，合手 4 个八度，约 ♩=144",7:"41 项：8 个调，合手 4 个八度，约 ♩=160",8:"43 项：8 个调，合手 4 个八度，约 ♩=176"},
+ data:{
+ 0:[["A 组示例","Initial 预备级，无通过／不通过之分",[["Gopak","Alan Haughton"],["Make Way for the King!","Pam Wedgwood"],["Clocks（改编）","Coldplay"]]],["B 组示例","",[["Melody in G","Beyer"],["King for a Day!","Ben Crosland"],["Lift Me Up（改编）","Rihanna"]]],["C 组示例","",[["The Elephant Herd","June Armstrong"],["Action Stations","Heather Hammond"],["Wonkey Donkey","Mark Tanner"]]]],
+ 1:[["A 组示例","",[["Fireworks Minuet（改编）","Handel"],["Melody in F Op.190 No.27","Köhler"],["Gavotte in C","Handel"]]],["B 组示例","",[["A Song of Erin","Dunhill"],["Remember Me（选自《寻梦环游记》，改编）","Kristen Anderson-Lopez 等"],["Fairy Tale","Grechaninov"]]],["C 组示例","教材收录曲目见考纲名单",[["（C 组约 16 首可选，含爵士与趣味小品）",""]]]],
+ 2:[["本级要求","A／B／C 各选 1 首＋音阶琶音＋视奏＋听力",[["曲目程度：双手配合与简单复调，教材《Piano Exam Pieces Grade 2》收录 9 首",""]]]],
+ 3:[["本级要求","",[["曲目程度：古典小奏鸣曲、浪漫小品与现代风格小品并重",""]]]],
+ 4:[["本级要求","",[["曲目程度：速度与力度层次要求明显提高，视奏难度同步上升",""]]]],
+ 5:[["A 组（教材收录）","5 级是分水岭：之后考 6 级须先过 5 级乐理",[["La tarantelle（Op.100 No.20）","Burgmüller"],["Spiritoso（C大调小奏鸣曲 Op.36 No.3 第一乐章）","Clementi"],["Hook's Hornpipe","Nikki Iles"]]],["B 组（教材收录）","",[["Someone You Loved（改编）","Lewis Capaldi 等"],["Foggy Blues","Naoko Ikeda"],["b小调圆舞曲 No.6","Schubert"]]],["C 组（教材收录）","",[["五月的村庄（选自《龙猫》，改编）","久石让"],["Jackson Street Blues","Martha Mier"],["雨与彩虹 Op.65 No.8","Prokofiev"]]]],
+ 6:[["本级要求","须先过 5 级乐理；6–8 级可换 UCAS 积分",[["曲目程度：巴赫创意曲／平均律、古典奏鸣曲、浪漫派作品",""]]]],
+ 7:[["本级要求","",[["曲目程度：篇幅与技术全面接近专业入门",""]]]],
+ 8:[["本级要求","业余最高级，之后是 ARSM 等文凭级",[["曲目程度：大型奏鸣曲乐章、肖邦／德彪西等成熟作品",""]]]]
+ }}
+];
+var SOURCES=[
+ ["中央音乐学院钢琴考级曲目（1–9 级完整名单）","https://www.dydkgs.com/baike/49618.html"],
+ ["央院考级简章示例（基本练习调性与考试结构）","http://www.chinese315.org/News_View.asp?NewsID=4743"],
+ ["中国音乐学院钢琴考级要求（A／B 组与报考规则）","https://www.hxshici.cn/yuanxiaoxinxi/5481247.html"],
+ ["国院第二套教材 1–6 级目录","https://windowsfront.com/books/29560838607"],
+ ["上海音乐学院钢琴考级 2022 版曲目","https://www.tan8.com/album-97739.html"],
+ ["ABRSM 钢琴考纲 2025 & 2026（官方 PDF）","https://www.abrsm.org/sites/default/files/2024-06/Piano%202025%20&%202026%20Prac%20syllabus%2020240524_access.pdf"],
+ ["ABRSM 2025–2026 完整曲目名单","https://www.stgilesmusic.co.uk/abrsm-piano-2025-2026-syllabus-list-29-w.asp"],
+ ["各体系对比梳理（音协／国院／央院／上音协／英皇）","https://www.xueqinji.com/28822.html"]
+];
+var state={sys:0,lv:1};
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function lvLabel(sys,lv){return sys.id==="abrsm"?(lv===0?"Initial":lv+" 级"):lv+" 级"}
+function renderTabs(){
+ document.getElementById("tabs").innerHTML=SYSTEMS.map(function(s,i){
+  return '<button class="tab" role="tab" aria-selected="'+(i===state.sys)+'" data-i="'+i+'">'+s.name+'</button>'}).join("");
+ var tabs=document.querySelectorAll(".tab");
+ for(var i=0;i<tabs.length;i++)tabs[i].onclick=function(){state.sys=+this.dataset.i;var s=SYSTEMS[state.sys];var ks=Object.keys(s.data).map(Number);if(ks.indexOf(state.lv)<0)state.lv=ks[0];renderAll()};
+}
+function renderSys(){
+ var s=SYSTEMS[state.sys];
+ document.getElementById("sysinfo").innerHTML='<div class="sysinfo"><h2>'+s.name+' <span style="color:var(--gold);font-size:16px">'+s.levels+'</span></h2><p>'+s.intro+'</p><div class="tags">'+s.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div></div>';
+ document.getElementById("levels").innerHTML=Object.keys(s.data).map(function(k){
+  var lv=+k;return '<button class="lv" aria-pressed="'+(lv===state.lv)+'" data-lv="'+lv+'" title="'+lvLabel(s,lv)+'">'+(s.id==="abrsm"&&lv===0?"预":lv)+'</button>'}).join("");
+ var btns=document.querySelectorAll(".lv");
+ for(var i=0;i<btns.length;i++)btns[i].onclick=function(){state.lv=+this.dataset.lv;renderAll()};
+}
+function renderDetail(){
+ var s=SYSTEMS[state.sys],cats=s.data[state.lv]||[];
+ var html='<h2 class="serif" style="font-size:24px;margin:4px 0 14px">'+s.short+' · '+lvLabel(s,state.lv)+' 考什么</h2><div class="grid">';
+ cats.forEach(function(c,ci){
+  html+='<div class="card"><h3><span class="no">'+("一二三四"[ci]||ci+1)+'</span>'+esc(c[0])+'</h3>'+(c[1]?'<p class="hint">'+esc(c[1])+'</p>':"")+'<ol>';
+  c[2].forEach(function(p){html+='<li><b>'+esc(p[0])+'</b>'+(p[1]?' <span>— '+esc(p[1])+'</span>':"")+'</li>'});
+  html+='</ol></div>';
+ });
+ html+='</div>';
+ var basic=s.basic[state.lv];
+ html+='<div class="req"><h3>本级要求</h3><ul>';
+ if(basic)html+='<li><b>基本练习：</b>'+esc(basic)+'</li>';
+ s.how.forEach(function(h){html+='<li>'+esc(h)+'</li>'});
+ html+='</ul></div>';
+ html+='<p class="note">选曲提示：每类只弹 1 首（国院／上音按组或整级演奏），优先选自己技术类型占优、又能形成风格对比的组合；中国作品往往是评委最容易听出音乐性的加分项，别只挑「看起来短」的。</p>';
+ document.getElementById("detail").innerHTML=html;
+}
+function renderAll(){renderTabs();renderSys();renderDetail()}
+/* search */
+var INDEX=[];
+SYSTEMS.forEach(function(s,si){Object.keys(s.data).forEach(function(k){s.data[k].forEach(function(c){c[2].forEach(function(p){INDEX.push({t:p[0],a:p[1],sys:si,lv:+k,cat:c[0]})})})})});
+document.getElementById("q").addEventListener("input",function(){
+ var q=this.value.trim(),box=document.getElementById("results");
+ if(q.length<1){box.innerHTML="";return}
+ var hits=INDEX.filter(function(x){return x.t.indexOf(q)>=0||x.a.indexOf(q)>=0}).slice(0,30);
+ if(!hits.length){box.innerHTML='<p class="note">没找到「'+esc(q)+'」。换个关键词试试，或它可能在未收录的自选／备选名单里——以指定教材为准。</p>';return}
+ box.innerHTML='<p class="note">找到 '+hits.length+' 条，点一条跳到对应级别：</p>'+hits.map(function(h,i){
+  return '<button class="result" data-i="'+i+'"><b>'+esc(h.t)+'</b>'+(h.a?' — '+esc(h.a):"")+'<span>'+SYSTEMS[h.sys].name+' · '+lvLabel(SYSTEMS[h.sys],h.lv)+' · '+esc(h.cat)+'</span></button>'}).join("");
+ var rs=box.querySelectorAll(".result");
+ for(var i=0;i<rs.length;i++)rs[i].onclick=function(){var h=hits[+this.dataset.i];state.sys=h.sys;state.lv=h.lv;renderAll();document.getElementById("tabs").scrollIntoView({behavior:"smooth"})};
+});
+/* playable keys */
+var NOTES=[["C",261.63,1],["D",293.66,1],["E",329.63,0],["F",349.23,1],["G",392.00,1],["A",440.00,1],["B",493.88,0],["C",523.25,0]];
+var actx=null;
+function tone(f){
+ if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+ if(actx.state==="suspended")actx.resume();
+ var t=actx.currentTime,o=actx.createOscillator(),o2=actx.createOscillator(),g=actx.createGain();
+ o.type="triangle";o.frequency.value=f;o2.type="sine";o2.frequency.value=f*2;
+ var g2=actx.createGain();g2.gain.value=0.25;
+ g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.5,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+1.6);
+ o.connect(g);o2.connect(g2);g2.connect(g);g.connect(actx.destination);o.start(t);o2.start(t);o.stop(t+1.7);o2.stop(t+1.7);
+}
+var keysEl=document.getElementById("keys");
+NOTES.forEach(function(n){
+ var d=document.createElement("button");d.className="key";d.setAttribute("aria-label","弹奏 "+n[0]);
+ d.innerHTML="<i>"+n[0]+"</i>"+(n[2]?'<span class="bkey"></span>':"");
+ d.addEventListener("pointerdown",function(e){
+  if(e.target.className==="bkey"){tone(n[1]*Math.pow(2,1/12));e.target.classList.add("hit");setTimeout(function(){e.target.classList.remove("hit")},200)}
+  else{tone(n[1]);d.classList.add("hit");setTimeout(function(){d.classList.remove("hit")},200)}
+ });
+ keysEl.appendChild(d);
+});
+/* quiz */
+var QUIZ=[
+ {q:"学琴多久了？现在大概什么程度？",opts:[["刚入门，拜厄／小汤程度",1],["学了 1–3 年，能弹车尔尼 599–849、小奏鸣曲",3],["学了 3–6 年，车尔尼 299、巴赫二部创意曲没问题",6],["多年功底，740／莫什科夫斯基、平均律、奏鸣曲快板乐章",8]]},
+ {q:"考级的主要目的是？",opts:[["阶段性检验，给孩子／自己一个目标","yin"],["挑战难度，证书含金量优先","yang"],["以后可能出国，或想走专业路线","ab"],["在华东地区，老师推荐本地体系","sh"]]},
+ {q:"乐理、视奏、听力这些「非演奏」部分？",opts:[["只想考演奏，别的不想碰","yin"],["愿意考音基，但不想考视奏听力","yang"],["愿意全面练，视奏听力乐理都来","ab"],["无所谓，听老师安排","sh"]]}
+];
+var qState={step:0,lv:0,votes:{}};
+function renderQuiz(){
+ var box=document.getElementById("quiz");
+ if(qState.step>=QUIZ.length){
+  var best="yin",bv=-1;for(var k in qState.votes)if(qState.votes[k]>bv){bv=qState.votes[k];best=k}
+  var map={yin:["中国音乐家协会（音协）",2],yang:["中央音乐学院",0],ab:["英皇 ABRSM",4],sh:["上海音乐学院",3]};
+  var lv=qState.lv;if(best==="ab")lv=Math.max(0,Math.min(8,lv-1));if(best==="yang")lv=Math.min(9,lv);
+  box.innerHTML='<div class="prog">测评结果</div><h2>建议先看：'+map[best][0]+' · '+(best==="ab"&&lv===0?"Initial":lv+" 级")+'</h2><p>这是按你的程度与目标粗估的起点，不是报考结论。正式定级前，把该级的音阶琶音和每类曲目各试弹一首：能在一个月内基本顺下来，就是合适的级别；一上手就卡壳，降一级更稳。</p><button class="qopt" id="qgo">去看这一级的曲目 →</button><button class="qopt" id="qre">重新测一次</button>';
+  document.getElementById("qgo").onclick=function(){state.sys=map[best][1];state.lv=lv;renderAll();document.getElementById("tabs").scrollIntoView({behavior:"smooth"})};
+  document.getElementById("qre").onclick=function(){qState={step:0,lv:0,votes:{}};renderQuiz()};
+  return;
+ }
+ var cur=QUIZ[qState.step];
+ box.innerHTML='<div class="prog">我适合考哪套 · 第 '+(qState.step+1)+' / '+QUIZ.length+' 题</div><h2>'+cur.q+'</h2>'+cur.opts.map(function(o,i){return '<button class="qopt" data-i="'+i+'">'+o[0]+'</button>'}).join("");
+ var bs=box.querySelectorAll(".qopt");
+ for(var i=0;i<bs.length;i++)bs[i].onclick=function(){
+  var v=cur.opts[+this.dataset.i][1];
+  if(typeof v==="number")qState.lv=v;else qState.votes[v]=(qState.votes[v]||0)+1;
+  qState.step++;renderQuiz();
+ };
+}
+document.getElementById("srcs").innerHTML=SOURCES.map(function(s){return '<p>'+esc(s[0])+'<br><a href="'+s[1]+'" target="_blank" rel="noopener">'+s[1]+'</a></p>'}).join("");
+renderAll();renderQuiz();
+</script>
+</body>
+</html>
